@@ -2,8 +2,6 @@ module github.com/xen0n/go-workwx/v2
 
 go 1.21
 
-toolchain go1.23.4
-
 require (
 	github.com/PuerkitoBio/goquery v1.10.1
 	github.com/cenkalti/backoff/v4 v4.3.0

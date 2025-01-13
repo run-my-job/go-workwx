@@ -2,6 +2,7 @@ package workwx
 
 import (
 	"encoding/json"
+
 	"github.com/go-playground/validator/v10"
 )
 
@@ -113,8 +114,8 @@ type ImageArticles struct {
 		Articles []struct {
 			Title       string `json:"title" validate:"required"`
 			Description string `json:"description" validate:"required"`
-			Url         string `json:"url" validate:"required"`
-			Picurl      string `json:"picurl"`
+			URL         string `json:"url" validate:"required"`
+			PicURL      string `json:"picurl"`
 		} `json:"articles"`
 	} `json:"news"`
 }
@@ -136,7 +137,7 @@ func (t *ImageArticles) Validate() error {
 
 type FileMessage struct {
 	File struct {
-		MediaId string `json:"media_id" validate:"required"` //文件id，通过下文的文件上传接口获取
+		MediaID string `json:"media_id" validate:"required"` //文件id，通过下文的文件上传接口获取
 	} `json:"file" validate:"required"`
 }
 
@@ -159,7 +160,7 @@ type TemplateCardMessage struct {
 	TemplateCard struct {
 		CardType string `json:"card_type" validate:"required"`
 		Source   struct {
-			IconUrl   string `json:"icon_url"`
+			IconURL   string `json:"icon_url"`
 			Desc      string `json:"desc"`
 			DescColor int    `json:"desc_color"`
 		} `json:"source"`
@@ -173,7 +174,7 @@ type TemplateCardMessage struct {
 		} `json:"emphasis_content"`
 		QuoteArea struct {
 			Type      int    `json:"type"`
-			Url       string `json:"url"`
+			URL       string `json:"url"`
 			Appid     string `json:"appid"`
 			Pagepath  string `json:"pagepath"`
 			Title     string `json:"title"`
@@ -184,19 +185,19 @@ type TemplateCardMessage struct {
 			Keyname string `json:"keyname" validate:"required"`
 			Value   string `json:"value"`
 			Type    int    `json:"type,omitempty"`
-			Url     string `json:"url,omitempty"`
-			MediaId string `json:"media_id,omitempty"`
+			URL     string `json:"url,omitempty"`
+			MediaID string `json:"media_id,omitempty"`
 		} `json:"horizontal_content_list"`
 		JumpList []struct {
 			Type     int    `json:"type"`
-			Url      string `json:"url,omitempty"`
+			URL      string `json:"url,omitempty"`
 			Title    string `json:"title" validate:"required"`
 			Appid    string `json:"appid,omitempty"`
 			Pagepath string `json:"pagepath,omitempty"`
 		} `json:"jump_list"`
 		CardAction struct {
 			Type     int    `json:"type" validate:"required"`
-			Url      string `json:"url"`
+			URL      string `json:"url"`
 			Appid    string `json:"appid"`
 			Pagepath string `json:"pagepath"`
 		} `json:"card_action" validate:"required"`
