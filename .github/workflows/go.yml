@@ -1,19 +1,6 @@
 name: Go
 
-on:
-  push:
-    branches:
-      - develop
-      - master
-      - staging
-      - trying
-      - v2
-  pull_request:
-    branches:
-      - develop
-      - master
-      - v2
-
+on: push
 jobs:
 
   build:
@@ -32,28 +19,28 @@ jobs:
           - go: 'stable'
             goarch: arm64
             runs-on: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: puzl-ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Go
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ matrix.go }}
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
 
-    - name: Set up GOARCH
-      run: export GOARCH="${{ matrix.goarch }}"
+      - name: Set up GOARCH
+        run: export GOARCH="${{ matrix.goarch }}"
 
-    - name: Build
-      run: go build -v ./...
+      - name: Build
+        run: go build -v ./...
 
-    - name: Lint
-      uses: golangci/golangci-lint-action@v8
-      with:
-        version: latest
+      - name: Lint
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
 
-    - name: Test
-      run: go test -v ./...
+      - name: Test
+        run: go test -v ./...
 
   # Added to summarize the matrix (otherwise we would need to list every single
   # job in bors.toml)
@@ -63,7 +50,7 @@ jobs:
     if: always()
     needs:
       - build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Mark the job as a success
         if: needs.build.result == 'success'
